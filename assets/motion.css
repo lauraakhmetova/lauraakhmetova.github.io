@@ -119,3 +119,9 @@ body[data-theme="pink"] .status::before { --status-ring: rgba(57,118,75,.3); }
   .status::before { animation: none; }
   .socials a:hover, .socials a:focus-visible { transform: none; transition: none; }
 }
+
+/* Keep the game-project transition distinct from the pink page background. */
+body[data-theme="pink"] .project-card--game .project-wipe{
+  --wipe-color:#6a304b;
+  --wipe-ink:#f4eeec;
+}
