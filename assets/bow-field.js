@@ -1,7 +1,6 @@
 (() => {
-  const field = document.querySelector('.bow-field');
+  const field = document.querySelector('.bow-field-stage');
   const title = field?.querySelector('.bow-field-title');
-  const footer = document.querySelector('footer');
   if (!field || !title) return;
   const bows = [...field.querySelectorAll('.field-bow')];
   const fine = matchMedia('(hover: hover) and (pointer: fine)');
@@ -9,7 +8,6 @@
   let visible = false, pointer = null, frame = 0, layout = [];
   const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
   const measure = () => {
-    if (footer) field.style.setProperty('--bow-footer-height', `${footer.getBoundingClientRect().height}px`);
     const rect = field.getBoundingClientRect(), text = title.getBoundingClientRect();
     const w = rect.width, h = rect.height, pad = 24;
     const safe = { left:text.left-rect.left-pad, right:text.right-rect.left+pad, top:text.top-rect.top-pad, bottom:text.bottom-rect.top+pad };
@@ -62,7 +60,7 @@
   field.addEventListener('pointerleave', () => { pointer=null; wake(); }, {passive:true});
   const refresh = () => { if (frame) cancelAnimationFrame(frame); frame=0; pointer=null; measure(); };
   reduced.addEventListener?.('change',refresh); fine.addEventListener?.('change',refresh);
-  if ('ResizeObserver' in window) { const ro=new ResizeObserver(refresh); ro.observe(field); ro.observe(title); if (footer) ro.observe(footer); }
+  if ('ResizeObserver' in window) { const ro=new ResizeObserver(refresh); ro.observe(field); ro.observe(title); }
   window.addEventListener('resize',refresh,{passive:true}); window.addEventListener('load',refresh,{once:true});
   document.fonts?.ready.then(refresh);
   if ('IntersectionObserver' in window) new IntersectionObserver(entries => { visible=entries[0].isIntersecting; if (!visible && frame) {cancelAnimationFrame(frame);frame=0;} }).observe(field);
