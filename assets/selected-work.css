@@ -72,22 +72,14 @@
   align-items: start;
   padding: 8px 3% 5px 1%;
 }
-.intro-art--print {
-  width: min(100%, 530px);
-  justify-self: center;
-  padding: 10px 4% 10px 3%;
+.intro-tags {
+  grid-area: 1 / 1 / 2 / 10;
+  transform: rotate(-4deg);
 }
-.intro-art--print .intro-card {
-  grid-area: 1 / 1 / 2 / 7;
-  width: min(100%, 220px);
-  transform: rotate(-7deg);
-}
-.intro-art--print .intro-certificate {
-  grid-area: 1 / 6 / 2 / 13;
-  width: min(100%, 270px);
-  margin-top: clamp(32px, 4vw, 55px);
-  justify-self: end;
-  transform: rotate(5deg);
+.intro-poster {
+  grid-area: 1 / 8 / 2 / 13;
+  margin-top: clamp(105px, 11.5vw, 172px) !important;
+  transform: rotate(7deg);
 }
 .intro-art .work-picture {
   box-shadow: 0 10px 30px rgb(0 0 0 / .14);
@@ -363,7 +355,7 @@ html:has(.work-viewer[open]) { overflow: hidden; }
   .case-intro h1 { font-size: clamp(62px, 12vw, 78px); margin-bottom: 16px; }
   .intro-summary { max-width: 34rem; }
   .intro-art { width: min(95%, 410px); justify-self: center; }
-  .intro-art--print { width: min(92%, 360px); }
+  .intro-poster { margin-top: clamp(75px, 22vw, 105px) !important; }
   .card-faces { padding: 22px; }
   .chapter-links { gap: 20px; }
   .chapter-links a { padding-block: 15px 12px; }
