@@ -1,15 +1,7 @@
-.project-list > .project-card--selected {
-  grid-column: 1 / -1;
-  aspect-ratio: 16 / 9;
+.project-card--selected {
   background: #cdc1d0;
 }
 
 .project-card--selected .project-image {
   object-position: center 54%;
-}
-
-@media (max-width: 700px) {
-  .project-list > .project-card--selected {
-    aspect-ratio: 4 / 3;
-  }
 }
