@@ -19,15 +19,13 @@
     const viewportHeight = Math.min(window.innerHeight, window.visualViewport?.height ?? Infinity);
     const active = !reduced.matches && section.getBoundingClientRect().height <= viewportHeight;
     if (active && !cover) {
-      const header = document.querySelector('.site-header');
-      const nav = header?.nextElementSibling;
-      const main = nav?.nextElementSibling;
-      if (!nav?.matches('.section-nav') || !main?.matches('main') || main.nextElementSibling !== section) return;
+      const main = document.querySelector('body > main');
+      if (!main || main.nextElementSibling !== section) return;
 
       cover = document.createElement('div');
       cover.className = 'bow-field-cover';
-      header.before(cover);
-      cover.append(header, nav, main);
+      main.before(cover);
+      cover.append(main);
 
       const ambient = document.querySelector('.ambient-bows');
       if (ambient) {
