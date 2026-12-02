@@ -18,13 +18,19 @@
       nav.append(link);
     }
   }
-  header.insertBefore(nav, header.querySelector('.header-right'));
+  chrome.append(nav);
   const links = [...nav.querySelectorAll('a')];
   let pending = false;
+  let headerHeight;
   const update = () => {
     pending = false;
     chrome.classList.toggle('is-scrolled', window.scrollY > 8);
-    const boundary = chrome.getBoundingClientRect().height + 120;
+    const height = chrome.getBoundingClientRect().height;
+    if (headerHeight !== height) {
+      headerHeight = height;
+      document.documentElement.style.setProperty('--header-offset', `${Math.ceil(height) + 16}px`);
+    }
+    const boundary = height + 120;
     let active;
     for (const link of links) {
       // Resolve again because the closing panel installs a normal-flow anchor.
