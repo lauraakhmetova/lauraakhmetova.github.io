@@ -378,3 +378,5 @@ html:has(.work-viewer[open]) { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   .selected-case .work-picture:hover { translate: none; }
 }
+
+.intro-certificate{width:90%;justify-self:end}
