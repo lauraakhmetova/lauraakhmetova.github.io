@@ -4,6 +4,8 @@
   const tabs = [...studio.querySelectorAll('[role=tab]')];
   const panels = [...studio.querySelectorAll('[role=tabpanel]')];
   const status = studio.querySelector('.motion-status');
+  const palettePicker = studio.querySelector('.motion-palettes');
+  const paletteChoices = [...studio.querySelectorAll('.palette-choice')];
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   let active = panels[0];
   let frame = 0;
@@ -53,6 +55,7 @@
     });
     panels.forEach(panel => { panel.hidden = panel.id !== tab.getAttribute('aria-controls'); });
     active = panels.find(panel => !panel.hidden);
+    palettePicker.hidden = active.id === 'demo-cards';
     play();
   };
   tabs.forEach((tab, index) => {
@@ -67,6 +70,11 @@
       select(next);
     });
   });
+  paletteChoices.forEach(choice => choice.addEventListener('click', () => {
+    studio.dataset.palette = choice.dataset.palette;
+    paletteChoices.forEach(item => item.setAttribute('aria-pressed', String(item === choice)));
+    play();
+  }));
   studio.querySelector('.motion-replay').addEventListener('click', play);
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(([entry]) => {
