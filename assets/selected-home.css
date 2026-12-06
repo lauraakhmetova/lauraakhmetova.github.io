@@ -5,3 +5,121 @@
 .project-card--selected .project-image {
   object-position: center 60%;
 }
+
+.project-list--published,
+.project-previews {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 28px;
+}
+
+.project-list--published > .project-card {
+  grid-column: auto;
+  grid-row: auto;
+  aspect-ratio: 4 / 3;
+}
+
+.project-list--published > .project-card .project-subtitle {
+  white-space: normal;
+}
+
+.project-previews {
+  margin-top: 40px;
+  row-gap: 36px;
+}
+
+.project-preview-cover {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  aspect-ratio: 13 / 9;
+  border-radius: 30px;
+  background-color: #51454e;
+  color: #fff7f5;
+}
+
+.project-preview-cover--ink { background-color: #4a4650; }
+.project-preview-cover--clay { background-color: #77564a; }
+.project-preview-cover--sage { background-color: #4d645a; }
+.project-preview-cover--rose { background-color: #785466; }
+
+.project-preview-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: blur(2px) brightness(.77);
+  transform: scale(1.025);
+}
+
+.project-preview--artwork::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(25, 20, 24, .45);
+}
+
+.project-preview-status {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  margin: 0;
+  padding: 14px;
+  font-size: 15px;
+  font-weight: 500;
+  text-align: center;
+}
+
+.project-preview-clock {
+  position: relative;
+  width: 19px;
+  height: 19px;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+}
+
+.project-preview-clock::before {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 7px;
+  width: 5px;
+  height: 5px;
+  border-bottom: 1.5px solid currentColor;
+  border-left: 1.5px solid currentColor;
+}
+
+.project-preview h3 {
+  margin: 15px 0 4px;
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.project-preview-description {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+@media (max-width: 700px) {
+  .project-list--published,
+  .project-previews {
+    grid-template-columns: 1fr;
+  }
+
+  .project-previews {
+    margin-top: 28px;
+    row-gap: 28px;
+  }
+
+  .project-preview-cover { border-radius: 24px; }
+  .project-preview h3 { font-size: 17px; }
+  .project-preview-description { font-size: 13px; }
+}
